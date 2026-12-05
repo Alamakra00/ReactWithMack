@@ -1,0 +1,17 @@
+.post-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.post-list__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 48px;
+}
+
+.btn--rounded {
+  min-width: 110px;
+  border-radius: 12px;
+  background: var(--c-card);
+}

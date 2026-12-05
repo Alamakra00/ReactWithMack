@@ -1,0 +1,72 @@
+.post-form {
+  padding-inline: clamp(16px, 3vw, 56px);
+}
+
+.post-form__title {
+  width: fit-content;
+  margin-inline: auto;
+  border-bottom: 3px solid var(--c-accent);
+  line-height: 1;
+}
+
+.post-form__card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 22px 20px 24px 12px;
+  background: var(--c-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.post-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 12px 16px 24px;
+  background: var(--c-field);
+}
+
+.post-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.post-form__field span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.post-form__field input,
+.post-form__field textarea {
+  width: 100%;
+  padding: 2px 0 4px;
+  border: none;
+  border-bottom: 1px solid rgba(20, 26, 51, 0.35);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.post-form__field input::placeholder,
+.post-form__field textarea::placeholder {
+  color: var(--c-text-muted);
+}
+
+.post-form__field input:focus,
+.post-form__field textarea:focus {
+  border-bottom-color: var(--c-accent);
+}
+
+.post-form__submit {
+  grid-column: 2;
+  justify-self: end;
+  margin-top: 8px;
+}
