@@ -1,28 +1,14 @@
 .main {
-  padding-block: clamp(24px, 4vw, 60px);
+  padding-top: 16px;
 }
 
+/* Одна колонка как лента канала: посты сверху, поле ввода прилипает снизу */
 .main__grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: clamp(24px, 4.5vw, 90px);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height) - 16px);
 }
 
-.main__grid > .panel {
-  min-height: 760px;
-}
-
-@media (max-width: 1100px) {
-  .main__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .main__grid > .panel {
-    min-height: auto;
-  }
-
-  .post-form {
-    order: -1;
-  }
+.post-list {
+  flex: 1;
 }

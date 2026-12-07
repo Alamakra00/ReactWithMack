@@ -1,100 +1,90 @@
+/* Шапка канала: аватарка + название + вкладки-папки */
 .header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--c-header);
-  box-shadow: 0 4px 20px rgba(20, 26, 51, 0.2);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
 }
 
 .header__inner {
   display: flex;
   align-items: center;
-  gap: 40px;
-  height: 120px;
+  gap: 16px;
+  height: var(--header-height);
 }
 
 .header__logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--c-text);
+  gap: 12px;
   flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Логотип в круглой аватарке */
+.header__logo svg {
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: #fff;
 }
 
 .header__nav {
   display: flex;
-  margin-inline: auto;
+  gap: 4px;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .header__link {
   position: relative;
-  padding: 10px clamp(20px, 3vw, 56px);
-  font-size: 16px;
-  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.header__link:hover {
+  background: var(--c-hover);
   color: var(--c-text);
-  transition: color 0.2s;
 }
 
-.header__link + .header__link {
-  border-left: 1px solid rgba(20, 26, 51, 0.2);
+.header__link--active {
+  color: var(--c-accent);
 }
 
-.header__link::after {
+/* Подчёркивание активной вкладки */
+.header__link--active::after {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 0;
-  height: 2px;
+  left: 12px;
+  right: 12px;
+  bottom: -9px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
   background: var(--c-accent);
-  transition: width 0.25s, left 0.25s;
-}
-
-.header__link:hover,
-.header__link--active {
-  color: #e8edff;
-}
-
-.header__link:hover::after,
-.header__link--active::after {
-  left: 25%;
-  width: 50%;
-}
-
-@media (max-width: 900px) {
-  .header__inner {
-    height: 80px;
-    gap: 16px;
-  }
-
-  .header__link {
-    padding: 8px 14px;
-    font-size: 14px;
-  }
 }
 
 @media (max-width: 600px) {
-  .header__inner {
-    flex-direction: column;
-    height: auto;
-    padding-block: 12px;
-    gap: 8px;
-  }
-
-  .header__nav {
-    width: 100%;
-    justify-content: space-between;
+  .header__logo span {
+    display: none;
   }
 
   .header__link {
-    padding: 8px 4px;
+    padding: 8px;
     font-size: 13px;
   }
 
-  .header__link + .header__link {
-    border-left: none;
+  .header__link--active::after {
+    left: 8px;
+    right: 8px;
   }
 }

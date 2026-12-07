@@ -1,72 +1,96 @@
+/* Поле ввода прилипает к низу экрана, как в мессенджере */
 .post-form {
-  padding-inline: clamp(16px, 3vw, 56px);
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding-block: 8px 16px;
 }
 
+/* «Написать пост» прячем визуально, но оставляем для скринридеров */
 .post-form__title {
-  width: fit-content;
-  margin-inline: auto;
-  border-bottom: 3px solid var(--c-accent);
-  line-height: 1;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .post-form__card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
-  max-width: 420px;
-  margin-inline: auto;
-  padding: 22px 20px 24px 12px;
-  background: var(--c-card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  background: var(--c-surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow-float);
+}
+
+/* Иконка пользователя слева */
+.post-form__card > svg {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+  color: var(--c-text-muted);
 }
 
 .post-form__fields {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 12px 16px 24px;
-  background: var(--c-field);
+  min-width: 0;
 }
 
-.post-form__field {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
+/* Подписи над полями прячем, хватает плейсхолдеров */
 .post-form__field span {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--c-text-muted);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .post-form__field input,
 .post-form__field textarea {
   width: 100%;
-  padding: 2px 0 4px;
+  padding: 7px 0;
   border: none;
-  border-bottom: 1px solid rgba(20, 26, 51, 0.35);
   background: transparent;
-  font-size: 15px;
-  font-weight: 600;
-  resize: none;
   outline: none;
-  transition: border-color 0.2s;
+  resize: none;
+}
+
+.post-form__field input {
+  font-weight: 600;
+  border-bottom: 1px solid var(--c-border);
+  transition: border-color 0.15s;
+}
+
+.post-form__field input:focus {
+  border-bottom-color: var(--c-accent);
+}
+
+.post-form__field textarea {
+  min-height: 38px;
+  max-height: 160px;
 }
 
 .post-form__field input::placeholder,
 .post-form__field textarea::placeholder {
   color: var(--c-text-muted);
-}
-
-.post-form__field input:focus,
-.post-form__field textarea:focus {
-  border-bottom-color: var(--c-accent);
+  font-weight: 400;
 }
 
 .post-form__submit {
-  grid-column: 2;
-  justify-self: end;
-  margin-top: 8px;
+  height: 44px;
+  padding-inline: 18px;
+}
+
+@media (max-width: 600px) {
+  .post-form__card > svg {
+    display: none;
+  }
+
+  .post-form__card {
+    grid-template-columns: 1fr auto;
+  }
 }

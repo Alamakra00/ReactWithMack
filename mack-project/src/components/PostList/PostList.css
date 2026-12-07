@@ -1,17 +1,35 @@
 .post-list__items {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 8px;
+}
+
+/* Пустой канал: показываем подсказку */
+.post-list__items:empty::before {
+  content: 'Постов пока нет — напиши первый!';
+  align-self: center;
+  margin-top: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(30, 40, 70, 0.32);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .post-list__footer {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 48px;
+  justify-content: center;
+  margin-block: 12px 16px;
 }
 
+/* «Далее» — полупрозрачная плашка */
 .btn--rounded {
-  min-width: 110px;
-  border-radius: 12px;
-  background: var(--c-card);
+  background: rgba(30, 40, 70, 0.32);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn--rounded:hover {
+  background: rgba(30, 40, 70, 0.45);
 }
