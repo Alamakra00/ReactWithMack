@@ -2,14 +2,20 @@ import { UserIcon } from '../Icons/Icons';
 import './PostForm.css';
 import { useState } from 'react';
 
-function PostForm() {
+function PostForm({ onCreate }) {
   const [text, setText] = useState('');
   const [title, setTitle] = useState('');
+  async function handleSubmit(e) {
+    e.preventDefault();
+    await onCreate({ title: title, text: text });
+    setTitle('');
+    setText('');
+  }
   return (
     <section className="panel post-form">
       <h2 className="panel__title post-form__title">Написать пост</h2>
 
-      <form className="post-form__card" onSubmit={(e) => e.preventDefault()}>
+      <form className="post-form__card" onSubmit={handleSubmit}>
         <UserIcon />
 
         <div className="post-form__fields">
