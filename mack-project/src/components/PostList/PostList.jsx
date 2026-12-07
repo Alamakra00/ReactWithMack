@@ -1,13 +1,7 @@
-import PostItem from '../PostItem/PostItem'
-import './PostList.css'
+import PostItem from '../PostItem/PostItem';
+import './PostList.css';
 
-const posts = [
-  { id: 1, title: 'Заголовок', body: 'текст поста' },
-  { id: 2, title: 'Заголовок', body: 'текст поста' },
-  { id: 3, title: 'Заголовок', body: 'текст поста' },
-]
-
-function PostList() {
+function PostList({ posts }) {
   return (
     <section className="panel post-list">
       <h2 className="panel__title">Список постов</h2>
@@ -24,7 +18,7 @@ function PostList() {
         </button>
       </div>
     </section>
-  )
+  );
 }
 
-export default PostList
+export default PostList;

@@ -17,7 +17,7 @@ function App() {
       <Header />
       <main className="main">
         <div className="container main__grid">
-          <PostList />
+          <PostList posts={posts} />
           <PostForm />
         </div>
       </main>
