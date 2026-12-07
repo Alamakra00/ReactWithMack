@@ -1,10 +1,17 @@
-import './index.css'
-import Header from './components/Header/Header'
-import PostList from './components/PostList/PostList'
-import PostForm from './components/PostForm/PostForm'
-import './App.css'
+import './index.css';
+import Header from './components/Header/Header';
+import PostList from './components/PostList/PostList';
+import PostForm from './components/PostForm/PostForm';
+import './App.css';
+import { getPosts } from './api/posts';
+import { useEffect, useState } from 'react';
 
 function App() {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    getPosts().then((data) => setPosts(data));
+  }, []);
   return (
     <>
       <Header />
@@ -15,7 +22,7 @@ function App() {
         </div>
       </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
