@@ -40,6 +40,16 @@
   color: #fff;
 }
 
+/* Фото на всю ширину пузыря */
+.post__image {
+  display: block;
+  width: calc(100% + 24px);
+  max-height: 480px;
+  margin: 2px -12px 8px;
+  object-fit: cover;
+  background: var(--c-hover);
+}
+
 .post__content {
   min-width: 0;
 }

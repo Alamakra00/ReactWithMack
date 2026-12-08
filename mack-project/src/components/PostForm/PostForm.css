@@ -26,12 +26,67 @@
   box-shadow: var(--shadow-float);
 }
 
-/* Иконка пользователя слева */
-.post-form__card > svg {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 4px;
+/* Скрепка слева: кликаешь — открывается выбор файла */
+.post-form__attach {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 2px;
+  border-radius: 50%;
   color: var(--c-text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.post-form__attach:hover,
+.post-form__attach:focus-within {
+  background: var(--c-hover);
+  color: var(--c-accent);
+}
+
+/* Превью выбранного фото с крестиком */
+.post-form__preview {
+  position: relative;
+  width: fit-content;
+  margin-block: 4px 6px;
+}
+
+.post-form__preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 12px;
+}
+
+.post-form__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  transition: background 0.15s;
+}
+
+.post-form__remove:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.post-form__hint,
+.post-form__error {
+  padding-top: 4px;
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.post-form__error {
+  color: var(--c-danger);
 }
 
 .post-form__fields {
@@ -85,12 +140,14 @@
   padding-inline: 18px;
 }
 
-@media (max-width: 600px) {
-  .post-form__card > svg {
-    display: none;
-  }
+.post-form__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 
+@media (max-width: 600px) {
   .post-form__card {
-    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding-left: 6px;
   }
 }
